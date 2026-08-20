@@ -4,7 +4,7 @@
         <title>Code Cash</title>
         <script>
 
-          const name = window.prompt('Digte seu nome:');
+          // const name = window.prompt('Digte seu nome:');
           
 
           /* if (name) {
@@ -15,6 +15,26 @@
             window.alert ('Operação cancelada.');
          }  
            */
+
+          function greet() {
+        const name = prompt('Digite seu nome:');
+
+        if (name === '') {
+          return alert(
+            'Olá! Seja bem vindo ao Code Cash.'
+          );      
+        } else if (name === null) {
+          return alert ('Operação cancelada.');
+        } else if (!isNaN(Number(name))) {
+          alert('Digite um valor válido.');
+          return greet();
+        }
+        
+        alert(`Olá, ${name}! Seja bem vindo ao Code Cash.`);
+      }
+
+      greet();
+
 
            /*for( let i= 1; i<= 100; i= i + 1) {
             console.log(i);
@@ -28,24 +48,62 @@
        - se divisivel por 2 e por 5, imprima "n- MARMENINO"
 
        */
-
-       for (let i = 1; i <= 100; i = i + 1) {
+        /* for (let i = 1; i <= 100; i = i + 1) {
         if (i % 2 === 0) {
-          console.log(`Numero par: ${i}`);
+          if (i % 5 === 0) {
+            console.log(`${i} - MARMENINO`);
+          } else {
+            console.log(`${i} - MAR`);
+          }
+        } else if (i % 5 === 0) {
+          console.log(`${i} - MENINO`);
+        }
+      }
+       */
+         
+       /* function create (name) {
+            const phrase = `Hello, ${name}!`;
+            return phrase;
+        }
+
+        alert(create ('Alex')); 
+
+        /* function sum(n1, n2) {
+            alert(n1 + n2);
+        }
+
+        sum (5, 3);
+        sum (5,'3');
+        sum (11, 11);
+        
+        function parse(n) {
+        if (n <= 0) {
+          alert('Digite um valor maior que zero.');
+        } else if (n % 2 === 0) {
+          alert(`${n} é par.`);
         } else {
-          console.log(`Numero ímpar: ${i}`);
+          alert(`${n} é ímpar.`);
         }
       }
 
-      for (let i = 1; i <= 100; i = i + 1) {
-        if ( i % 2 === 0) {
-            conloge.log('MAR')
-        } else if ( i % 5 === 0){  
-            conloge.log('MENINO')
-        } else ( i % 2 === 0; i % 5 === 0){
-            console.log ('MARMENINO')
+
+      parse(-5);
+      */
+
+       /*function parse (n) {
+        if (n % 2 ===0) {
+            alert(`${n} é par`);
+            return;
+            alert(`${n} é impar.`);
         }
-        }
+        parse (2);
+      }
+        */
+       
+      // crie uma função que recebe um número e verifica 
+      // se esse número é par ou impar.
+
+    
 
 
     
