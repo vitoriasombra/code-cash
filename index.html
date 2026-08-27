@@ -1,31 +1,22 @@
 <html>
-    <head>
-        <meta charset='utf-8' />
-        <title>Code Cash</title>
-        <script>
+  <head>
+    <meta charset='utf-8' />
+    <title>Code Cash</title>
+    <script>
 
-          // const name = window.prompt('Digte seu nome:');
+      let repeat = true;
           
-
-          /* if (name) {
-            window.alert(`Olá, ${name}! Seja bem vindo ao Code Cash.`);
-          } else if {
-          window.alert(`Olá! Seja bem vindo ao Code Cash.`)  
-         } else {
-            window.alert ('Operação cancelada.');
-         }  
-           */
-
-          function greet() {
+      function greet() {
         const name = prompt('Digite seu nome:');
 
         if (name === '') {
           return alert(
             'Olá! Seja bem vindo ao Code Cash.'
-          );      
+          ); 
         } else if (name === null) {
+          repeat = false;
           return alert ('Operação cancelada.');
-        } else if (!isNaN(Number(name))) {
+        } else if (!isNaN(name)) {
           alert('Digite um valor válido.');
           return greet();
         }
@@ -35,82 +26,81 @@
 
       greet();
 
+      let balance = 0;
 
-           /*for( let i= 1; i<= 100; i= i + 1) {
-            console.log(i);
-           }
-        */
-       /*
-       Verifique uma lisa de número de 1 a 100;
+      const operations = {
+        check: () => {
+          window.alert(`Saldo atual: R$ ${balance}`);
+        },
+        deposit: () => {
+          const deposit = prompt('Valor do depósito');
 
-       - se o número for divisivel por 2, imprima "n-MAR"
-       - se o número for divisivel por 5, imprima "n- MENINO"
-       - se divisivel por 2 e por 5, imprima "n- MARMENINO"
-
-       */
-        /* for (let i = 1; i <= 100; i = i + 1) {
-        if (i % 2 === 0) {
-          if (i % 5 === 0) {
-            console.log(`${i} - MARMENINO`);
-          } else {
-            console.log(`${i} - MAR`);
-          }
-        } else if (i % 5 === 0) {
-          console.log(`${i} - MENINO`);
-        }
-      }
-       */
-         
-       /* function create (name) {
-            const phrase = `Hello, ${name}!`;
-            return phrase;
-        }
-
-        alert(create ('Alex')); 
-
-        /* function sum(n1, n2) {
-            alert(n1 + n2);
-        }
-
-        sum (5, 3);
-        sum (5,'3');
-        sum (11, 11);
-        
-        function parse(n) {
-        if (n <= 0) {
-          alert('Digite um valor maior que zero.');
-        } else if (n % 2 === 0) {
-          alert(`${n} é par.`);
-        } else {
-          alert(`${n} é ímpar.`);
-        }
-      }
-
-
-      parse(-5);
-      */
-
-       /*function parse (n) {
-        if (n % 2 ===0) {
-            alert(`${n} é par`);
+          if (deposit === null) {
+            window.alert('Operação cancelada.');
             return;
-            alert(`${n} é impar.`);
+          }
+
+          if (Number(deposit) < 1 || isNaN(deposit)) {
+            window.alert('Valor inválido.');
+            return operations.deposit();
+          }
+
+          balance = balance + Number(deposit);
+          window.alert(`Saldo atual: R$ ${balance}`);
+        },
+        cashOut: () => {
+          const cashout = prompt('Valor do saque');
+
+          if (cashout === null) {
+            window.alert('Operação cancelada.');
+            return;
+          }
+
+          if (Number(cashout) < 1 || isNaN(cashout)) {
+            window.alert('Valor inválido.');
+            return operations.cashout();
+          }
+
+          balance = balance - Number(cashout);
+          window.alert(`Saldo atual: R$ ${balance}`);
+        },
+        exit: () => {
+          window.alert('Foi um prazer atendê-lo. Até logo!');
+          repeat = false;
+        },
+        invalid: () => {
+          window.alert('Operação inválida.');
         }
-        parse (2);
       }
-        */
-       
-      // crie uma função que recebe um número e verifica 
-      // se esse número é par ou impar.
 
-    
+      while (repeat) {
+        const operation = Number(prompt(`
+          Escolha uma operação:
+  
+          1. Consultar
+          2. Depositar
+          3. Sacar
+          4. Sair
+        `));
+  
+        switch (operation) {
+          case 1:
+            operations.check();
+            break;
+          case 2:
+            operations.deposit();
+            break;
+          case 3:
+            operations.cashOut();
+            break;
+          case 4:
+            operations.exit();
+            break;
+          default:
+            operations.invalid();
+        }
+      }
 
-
-    
-
-       
-          
-
-        </script>
-    </head>
+    </script>
+  </head>
 </html>
