@@ -4,6 +4,8 @@
     <meta charset='utf-8' />
     <title>Code Cash</title>
     <script>
+
+      let repeat = true;
           
       function greet() {
         const name = prompt('Digite seu nome:');
@@ -13,8 +15,9 @@
             'Olá! Seja bem vindo ao Code Cash.'
           ); 
         } else if (name === null) {
+          repeat = false;
           return alert ('Operação cancelada.');
-        } else if (!isNaN(Number(name))) {
+        } else if (!isNaN(name)) {
           alert('Digite um valor válido.');
           return greet();
         }
@@ -25,8 +28,6 @@
       greet();
 
       let balance = 0;
-      let repeat = true;
-
       const statement = [];
 
       const operations = {
@@ -34,8 +35,19 @@
           window.alert(`Saldo atual: R$ ${balance}`);
         },
         deposit: () => {
-          const deposit = Number(prompt('Valor do depósito'));
-          balance = balance + deposit;
+          const deposit = prompt('Valor do depósito');
+
+          if (deposit === null) {
+            window.alert('Operação cancelada.');
+            return;
+          }
+
+          if (Number(deposit) < 1 || isNaN(deposit)) {
+            window.alert('Valor inválido.');
+            return operations.deposit();
+          }
+
+          balance = balance + Number(deposit);
           window.alert(`Saldo atual: R$ ${balance}`);
 
           statement[statement.length] = {
@@ -44,28 +56,44 @@
           };
         },
         cashOut: () => {
-          const cashout = Number(prompt('Valor do saque'));
-          balance = balance - cashout;
+          const cashout = prompt('Valor do saque');
+
+          if (cashout === null) {
+            window.alert('Operação cancelada.');
+            return;
+          }
+
+          if (Number(cashout) < 1 || isNaN(cashout)) {
+            window.alert('Valor inválido.');
+            return operations.cashOut();
+          }
+
+          if (Number(cashout) > balance) {
+            window.alert(`Saldo insuficiente.`);
+            return operations.cashOut();
+          }
+
+          balance = balance - Number(cashout);
           window.alert(`Saldo atual: R$ ${balance}`);
 
           statement[statement.length] = {
-           type: 'Sacar',
-           value: Number(cashout)
-        };
-      },
+            type: 'Sacar',
+            value: Number(cashout)
+          };
+        },
         statement: () => {
-          if (statement.length===0) {
+          if (statement.length === 0) {
             return window.alert('Nenhuma transação registrada.');
           }
 
           let text = 'Extrato\n\n';
 
-          for (let i =0; i < statement.length; i++) {
+          for (let i = 0; i < statement.length; i++) {
             text += `${i + 1}. ${statement[i].type}: ${statement[i].value}\n`;
           }
 
           window.alert(text);
-      },
+        },
         exit: () => {
           window.alert('Foi um prazer atendê-lo. Até logo!');
           repeat = false;
@@ -76,7 +104,7 @@
       }
 
       while (repeat) {
-        const operation = Number(prompt(`
+        const operation = prompt(`
           Escolha uma operação:
   
           1. Consultar
@@ -84,30 +112,35 @@
           3. Sacar
           4. Extrato
           5. Sair
-        `));
-  
-        switch (operation) {
-          case 1:
-            operations.check();
-            break;
-          case 2:
-            operations.deposit();
-            break;
-          case 3:
-            operations.cashOut();
-            break;
-          case 4:
-            operations.statement();
-            break;
-          case 5:
-            operations.exit();
-            break;  
-          default:
-            operations.invalid();
-        }
-      }
+        `);
 
+        if (operation === null) {
+          window.alert('Operação cancelada');
+          repeat = false
+        } else {
+          switch (Number(operation)) {
+            case 1:
+              operations.check();
+              break;
+            case 2:
+              operations.deposit();
+              break;
+            case 3:
+              operations.cashOut();
+              break;
+            case 4:
+              operations.statement();
+              break;
+            case 5:
+              operations.exit();
+              break;
+            default:
+              operations.invalid();
+          }
+        }
+  
+      }
+      
     </script>
   </head>
 </html>
-
